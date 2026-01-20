@@ -1,0 +1,125 @@
+earn-app-hub/
+│
+├── index.html
+├── upload.html
+├── apps.html
+├── profile.html
+│
+├── css/
+│   └── style.css
+│
+├── js/
+│   ├── upload.js
+│   ├── points.js
+│
+└── privacy.html
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Earn App Hub</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <h1>Earn App Hub</h1>
+  <p>Upload web apps • Earn points • Free</p>
+
+  <a class="btn" href="upload.html">Upload App</a>
+  <a class="btn" href="apps.html">Explore Apps</a>
+  <a class="btn" href="profile.html">My Profile</a>
+</body>
+</html>
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Upload App</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <h2>Submit Your App</h2>
+
+  <input id="appName" placeholder="App Name">
+  <input id="appLink" placeholder="GitHub Pages Link">
+  <button onclick="submitApp()">Submit</button>
+
+  <script src="js/points.js"></script>
+  <script src="js/upload.js"></script>
+</body>
+</html>
+function submitApp() {
+  const name = appName.value;
+  const link = appLink.value;
+
+  if (!link.includes("github.io")) {
+    alert("Only GitHub Pages links allowed");
+    return;
+  }
+
+  let apps = JSON.parse(localStorage.getItem("apps") || "[]");
+  apps.push({ name, link });
+  localStorage.setItem("apps", JSON.stringify(apps));
+
+  addPoints(10);
+  alert("App submitted! +10 points");
+}
+function addPoints(p) {
+  let pts = parseInt(localStorage.getItem("points") || 0);
+  pts += p;
+  localStorage.setItem("points", pts);
+}
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Apps</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <h2>Community Apps</h2>
+  <div id="list"></div>
+
+  <script>
+    const apps = JSON.parse(localStorage.getItem("apps") || "[]");
+    list.innerHTML = apps.map(a =>
+      `<p><b>${a.name}</b><br>
+      <a href="${a.link}" target="_blank">Open App</a></p>`
+    ).join("");
+  </script>
+</body>
+</html>
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Profile</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <h2>My Points</h2>
+  <h1 id="pts"></h1>
+
+  <script>
+    pts.innerText = localStorage.getItem("points") || 0;
+  </script>
+</body>
+</html>
+body {
+  font-family: Arial;
+  text-align: center;
+  background: #f5f5f5;
+}
+.btn, button {
+  display: block;
+  margin: 10px auto;
+  padding: 12px;
+  background: #2196f3;
+  color: white;
+  text-decoration: none;
+  border: none;
+  width: 200px;
+}
+input {
+  padding: 10px;
+  margin: 5px;
+  width: 220px;t
+}
+<h2>Privacy Policy</h2>
+<p>This app does not collect personal data. Ads may be shown.</p>
+
